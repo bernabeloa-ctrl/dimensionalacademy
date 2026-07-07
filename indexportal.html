@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Dimensional Academy - Investigación Paranormal</title>
+    <style>
+        :root {
+            --bg-principal: #0b0c10;
+            --bg-secundario: #1f2833;
+            --azul-neon: #45f3ff;
+            --texto-claro: #c5c6c7;
+            --texto-blanco: #ffffff;
+            --acento-morado: #6f2cf3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto-claro);
+            line-height: 1.6;
+        }
+
+        /* Navegación */
+        header {
+            background-color: rgba(31, 40, 51, 0.95);
+            padding: 20px 50px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--azul-neon);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--texto-blanco);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--azul-neon);
+        }
+
+        nav a {
+            color: var(--texto-claro);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--azul-neon);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 60px;
+            background: linear-gradient(rgba(11, 12, 16, 0.8), rgba(11, 12, 16, 0.95)), 
+                        radial-gradient(circle, rgba(111,44,243,0.2) 0%, rgba(11,12,16,1) 70%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--texto-blanco);
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(69, 243, 255, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background-color: transparent;
+            color: var(--azul-neon);
+            border: 2px solid var(--azul-neon);
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.4s ease;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: var(--azul-neon);
+            color: var(--bg-principal);
+            box-shadow: 0 0 15px var(--azul-neon);
+        }
+
+        /* Secciones Generales */
+        section {
+            padding: 100px 50px 80px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--texto-blanco);
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--azul-neon);
+            margin: 10px auto 0 auto;
+        }
+
+        /* Áreas de Estudio */
+        .grid-areas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1-fraction));
+            gap: 30px;
+        }
+
+        .card-area {
+            background-color: var(--bg-secundario);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .card-area:hover {
+            transform: translateY(-10px);
+            border-color: var(--azul-neon);
+        }
+
+        .card-area h3 {
+            color: var(--texto-blanco);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        /* Docentes */
+        .grid-docentes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 40px;
+        }
+
+        .card-docente {
+            background-color: var(--bg-secundario);
+            padding: 40px;
+            border-radius: 8px;
+            border-left: 5px solid var(--acento-morado);
+        }
+
+        .card-docente h3 {
+            color: var(--texto-blanco);
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+        }
+
+        .card-docente .cargo {
+            color: var(--azul-neon);
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        /* Formulario de Inscripción */
+        .inscripcion-container {
+            background-color: var(--bg-secundario);
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 10px;
+            border: 1px solid rgba(69, 243, 255, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--texto-blanco);
+            margin-bottom: 8px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--bg-principal);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--texto-blanco);
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--azul-neon);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--azul-neon);
+            color: var(--bg-principal);
+            border: none;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--texto-blanco);
+            box-shadow: 0 0 15px rgba(255,255,255,0.5);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #050508;
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            header { padding: 20px; }
+            nav { display: none; } /* En producción se armaría un menú hamburguesa */
+            .hero h1 { font-size: 2.3rem; }
+            section { padding: 60px 20px; }
+            .grid-docentes { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado / Navegación -->
+    <header>
+        <div class="logo">Portal<span>Dimensional</span></div>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#especialidades">Especialidades</a>
+            <a href="#docentes">Docentes</a>
+            <a href="#inscripción">Inscribirse</a>
+        </nav>
+    </header>
+
+    <!-- Sección de Bienvenida (Hero) -->
+    <div class="hero" id="inicio">
+        <h1>PORTAL DIMENSIONAL ACADEMY</h1>
+        <p>Fundada en Julio de 2026. Somos la primera academia diseñada exclusivamente para formar a la próxima generación de investigadores de lo desconocido. Cruza el umbral hacia el conocimiento científico e histórico de lo inexplicable.</p>
+        <a href="#inscripción" class="btn">Iniciar Entrenamiento</a>
+    </div>
+
+    <!-- Sobre la Academia -->
+    <section id="nosotros">
+        <h2>Nuestra Misión</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto; font-size: 1.1rem;">
+            En <strong>Portal Dimensional Academy</strong> no buscamos convencer, buscamos investigar. Nacemos este año con el firme propósito de dotar a los futuros investigadores de herramientas críticas, metodológicas e históricas para analizar los misterios que desafían a la ciencia convencional.
+        </p>
+    </section>
+
+    <!-- Áreas de Estudio -->
+    <section id="especialidades" style="background-color: #0e1015;">
+        <h2>Especialidades de Investigación</h2>
+        <div class="grid-areas">
+            <div class="card-area">
+                <h3>Ufología</h3>
+                <p>Estudio de fenómenos aeroespaciales no identificados, análisis de avistamientos e historia del contacto extraterrestre.</p>
+            </div>
+            <div class="card-area">
+                <h3>Mitología</h3>
+                <p>Exploración de las raíces de los mitos antiguos y su conexión con arquetipos y realidades alternativas.</p>
+            </div>
+            <div class="card-area">
+                <h3>Duendología</h3>
+                <p>Análisis del folklore elemental, criaturas criptozoológicas y la presencia de seres de la naturaleza en la historia.</p>
+            </div>
+            <div class="card-area">
+                <h3>Teorías de Conspiración</h3>
+                <p>Desarme y análisis crítico de narrativas globales, geopolítica oculta y la búsqueda de verdades silenciadas.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Docentes -->
+    <section id="docentes">
+        <h2>Cuerpo Docente capacitado</h2>
+        <div class="grid-docentes">
+            <div class="card-docente">
+                <h3>Bernabe Lopez</h3>
+                <div class="cargo">Periodista & Lic. en Comunicación Social</div>
+                <p>Magíster en Educación. Aporta el rigor de la investigación periodística, el análisis de fuentes y la metodología educativa necesaria para estructurar hipótesis sólidas en el campo de lo desconocido.</p>
+            </div>
+            <div class="card-docente">
+                <h3>Profesor Javier Cordero</h3>
+                <div class="cargo">Especialista en Investigación de Campo</div>
+                <p>Experto e impulsor apasionado de la enseñanza paranormal. Enfocado en dotar a los alumnos de herramientas prácticas, análisis de terreno y pasión por descubrir lo que se oculta detrás del velo de nuestra realidad.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulario de Inscripción -->
+    <section id="inscripción" style="background-color: #0e1015;">
+        <h2>Formulario de Admisión</h2>
+        <p style="text-align: center; margin-bottom: 30px;">Separa tu cupo en nuestras próximas clases virtuales. Los docentes evaluarán tu postulación.</p>
+        
+        <div class="inscripcion-container">
+            <form action="#" method="POST" onsubmit="alert('¡Postulación recibida! Los profesores Bernabe Lopez y Javier Cordero se pondrán en contacto contigo.'); return false;">
+                <div class="form-group">
+                    <label for="nombre">Nombre Completo</label>
+                    <input type="text" id="nombre" required placeholder="Tu nombre y apellido">
+                </div>
+                <div class="form-group">
+                    <label for="email">Correo Electrónico</label>
+                    <input type="email" id="email" required placeholder="ejemplo@correo.com">
+                </div>
+                <div class="form-group">
+                    <label for="interes">Área de Mayor Interés</label>
+                    <select id="interes" required>
+                        <option value="">Selecciona una opción...</option>
+                        <option value="ufologia">Ufología</option>
+                        <option value="mitologia">Mitología</option>
+                        <option value="duendologia">Duendología</option>
+                        <option value="conspiraciones">Teorías de Conspiración</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">Enviar Solicitud de Inscripción</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Portal Dimensional Academy. Todos los derechos reservados.</p>
+        <p style="font-size: 0.8rem; color: #444; margin-top: 5px;">Clases impulsadas por los docentes Lopez & Cordero.</p>
+    </footer>
+
+</body>
+</html>
